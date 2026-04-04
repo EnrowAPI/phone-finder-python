@@ -25,21 +25,27 @@ def _request(api_key: str, method: str, path: str, body: Optional[Dict[str, Any]
 def find_phone(
     api_key: str,
     linkedin_url: Optional[str] = None,
-    full_name: Optional[str] = None,
+    first_name: Optional[str] = None,
+    last_name: Optional[str] = None,
     company_domain: Optional[str] = None,
     company_name: Optional[str] = None,
+    custom: Optional[str] = None,
     webhook: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Start a single phone search. Returns a dict with an 'id' to poll for results."""
     body: Dict[str, Any] = {}
     if linkedin_url:
         body["linkedin_url"] = linkedin_url
-    if full_name:
-        body["fullname"] = full_name
+    if first_name:
+        body["first_name"] = first_name
+    if last_name:
+        body["last_name"] = last_name
     if company_domain:
         body["company_domain"] = company_domain
     if company_name:
         body["company_name"] = company_name
+    if custom:
+        body["custom"] = custom
     if webhook:
         body["settings"] = {"webhook": webhook}
     return _request(api_key, "POST", "/phone/single", body)
@@ -60,7 +66,8 @@ def find_phones(
         "searches": [
             {
                 **( {"linkedin_url": s["linkedin_url"]} if s.get("linkedin_url") else {}),
-                **( {"fullname": s["full_name"]} if s.get("full_name") else {}),
+                **( {"first_name": s["first_name"]} if s.get("first_name") else {}),
+                **( {"last_name": s["last_name"]} if s.get("last_name") else {}),
                 **( {"company_domain": s["company_domain"]} if s.get("company_domain") else {}),
                 **( {"company_name": s["company_name"]} if s.get("company_name") else {}),
                 **( {"custom": s["custom"]} if s.get("custom") else {}),
