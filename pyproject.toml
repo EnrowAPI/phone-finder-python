@@ -37,4 +37,4 @@ dependencies = ["httpx>=0.24"]
 [project.urls]
 Homepage = "https://enrow.io"
 Documentation = "https://docs.enrow.io"
-Repository = "https://github.com/enrow/phone-finder-python"
+Repository = "https://github.com/EnrowAPI/phone-finder-python"
